@@ -1,0 +1,188 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bs-dark-bg-subtle);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* App layout structure */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  height: 60px;
+}
+
+.app-layout {
+  display: flex;
+  flex: 1;
+  margin-top: 60px; /* Offset for fixed header */
+  min-height: calc(100vh - 60px);
+}
+
+.app-main {
+  flex: 1;
+  transition: all 0.3s ease;
+  padding: 20px;
+  margin-left: 250px; /* Default sidebar width */
+  width: calc(100% - 250px);
+}
+
+/* Sidebar collapsed state */
+.sidebar-collapsed {
+  margin-left: 60px !important; /* Collapsed sidebar width */
+  width: calc(100% - 60px) !important;
+}
+
+/* Mobile-specific styles */
+.mobile-view .app-main {
+  padding: 15px;
+  margin-left: 0 !important;
+  width: 100% !important;
+}
+
+.mobile-main {
+  margin-left: 0 !important;
+  width: 100% !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .app-main {
+    padding: 15px;
+    margin-left: 200px;
+    width: calc(100% - 200px);
+  }
+  
+  .sidebar-collapsed {
+    margin-left: 60px !important;
+    width: calc(100% - 60px) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    height: 56px;
+  }
+  
+  .app-layout {
+    margin-top: 56px;
+    min-height: calc(100vh - 56px);
+  }
+  
+  .app-main {
+    padding: 10px;
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+  
+  .sidebar-collapsed {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-main {
+    padding: 8px;
+  }
+}
+
+/* Card styles for your components */
+.card {
+  background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-shadcn {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px;
+  background: var(--bs-body-bg);
+}
+
+/* Brand gradient for navbar */
+.brand-gradient {
+  background: linear-gradient(135deg, #0ea5a8 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Chart container responsive */
+.chart-container {
+  position: relative;
+  width: 100%;
+}
+
+/* Leaflet map responsive */
+.leaflet-map-container {
+  position: relative;
+}
+
+/* Utility classes */
+.d-flex {
+  display: flex;
+}
+
+.justify-content-between {
+  justify-content: space-between;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-md-start {
+  text-align: start;
+}
+
+@media (max-width: 768px) {
+  .text-md-start {
+    text-align: center;
+  }
+  
+  .flex-column {
+    flex-direction: column;
+  }
+  
+  .flex-md-row {
+    flex-direction: row;
+  }
+}
+
+/* Remove the default Vite demo styles that don't apply to your app */
+.logo {
+  display: none; /* Remove Vite demo logo styles */
+}
+
+.read-the-docs {
+  display: none; /* Remove Vite demo text */
+}

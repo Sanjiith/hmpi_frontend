@@ -1,0 +1,51 @@
+/* src/theme.css */
+
+/* HYDRO INDEX Theme Variables */
+:root {
+  --brand-primary: #0ea5a8;
+  --brand-secondary: #06b6d4;
+  --success: #22c55e;
+  --warning: #eab308;
+  --danger: #ef4444;
+  --info: #3b82f6;
+}
+
+/* Bootstrap theme overrides for dark mode */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #1a1a1a;
+  --bs-body-color: #e9ecef;
+  --bs-border-color: #495057;
+}
+
+/* Brand button styles */
+.btn-brand {
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+  border: none;
+  color: white;
+  font-weight: 600;
+}
+
+.btn-brand:hover {
+  background: linear-gradient(135deg, #0d9497 0%, #05a4c0 100%);
+  color: white;
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #2d3748;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-secondary);
+}
